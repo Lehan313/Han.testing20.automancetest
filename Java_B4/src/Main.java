@@ -83,6 +83,7 @@ public class Main {
 //        Dùng trong TH test nhiều data
 
 //         BTVN
+//        Cấp đô 1
 //        BT1: Xóa Nguyên Âm Trong Chuỗi
 //        Mô tả: Viết một hàm để xóa tất cả các nguyên âm (a, e, i, o, u) trong một chuỗi ký tự. Hàm sẽ nhận
 //        vào một chuỗi và trả về chuỗi đó sau khi đã xóa tất cả các nguyên âm.
@@ -94,6 +95,16 @@ public class Main {
         String str1 = "Hello World";
         System.out.println(xoaNguyenAm(str1));
 
+
+//        BT2: Tìm Giá Trị Lớn Thứ Hai Trong Mảng
+//        Mô tả: Viết một hàm để tìm giá trị lớn thứ hai trong một mảng số nguyên. Hàm sẽ nhận vào một
+//          mảng số nguyên và trả về giá trị lớn thứ hai trong mảng.
+//        Yêu cầu:
+//              Hàm sẽ nhận vào một mảng số nguyên và trả về giá trị lớn thứ hai trong mảng.
+//              Nếu mảng có ít hơn hai phần tử, trả về một giá trị đặc biệt (ví dụ: Integer.MIN_VALUE)
+        System.out.println("Bài tập 2 Tìm giá trị lớn thứ hai có trong mảng ");
+        int[] arr2= {5, 6, 1, 2, 3, 4, 7};
+        Tim_so_lon_thu2(arr2);
 //        BT4: Đếm số từ trong một chuỗi
 //        Mô tả: Viết một hàm đếm số từ trong một chuỗi.
 //        Yêu cầu:
@@ -126,6 +137,7 @@ public class Main {
     System.out.println(ChuoiDoiXung(str2));
 
     }
+//    Hàm cho bài tập cấp độ 1
 //Hàm dùng cho BT1:
     public static String xoaNguyenAm(String str) {
         StringBuilder sb = new StringBuilder();
@@ -138,7 +150,30 @@ public class Main {
         }
         return sb.toString();
     }
-// Hàm dùng cho BT2
+//    Hàm cho bài tập 2:
+    public static int Tim_so_lon_thu2 (int [] arr)
+    {
+        if (arr == null || arr.length < 2) {
+            return Integer.MIN_VALUE;
+        }
+
+        int max1 = Integer.MIN_VALUE;
+        int max2 = Integer.MIN_VALUE;
+
+        for (int i = 0; i < arr.length; i++)
+        {
+            int num = arr[i];
+            if (num > max1) {
+                max2 = max1;
+                max1 = num;
+            } else if (num > max2 && num < max1) {
+                max2 = num;
+            }
+        }
+
+        return max2;
+    }
+// Hàm dùng cho BT4
     public static int Dem_so_tu(String str){
         if(str.isBlank())
             return 0;
